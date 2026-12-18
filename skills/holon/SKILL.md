@@ -20,7 +20,7 @@ resources when needed; do not invent behavior if the docs are unavailable.
 - Install the CLI or select Cloud/local Holon: [Installation](https://holonlabs.ai/docs/#installation).
 - Build an app or MCP App: [Build an app](https://holonlabs.ai/docs/#build-an-app).
 - Compose apps with an agent: [Build an agent](https://holonlabs.ai/docs/#build-an-agent).
-- Generate typed app clients: [Typed clients](https://holonlabs.ai/docs/#typed-clients).
+- Generate typed app clients: [Types](https://holonlabs.ai/docs/#types).
 - Configure sign-in and verified identity: [Identity](https://holonlabs.ai/docs/#configure-identity).
 - Set app and tool access rules: [Authorization](https://holonlabs.ai/docs/#configure-authorization).
 - Configure outbound connections: [Outbound access](https://holonlabs.ai/docs/#limit-outbound-access).
@@ -45,11 +45,13 @@ ambiguous before changing a deployment.
 
 Follow the project's language and existing MCP SDK conventions. Declare app
 dependencies in server metadata and use generated typed clients for app calls.
-Use verified request identity for authorization. Preserve intended app/tool
-access and outbound rules when changing manifests.
+Use verified request identity for authorization. Access rules and registry
+listings are set on the installation with `holon access set`,
+`holon registries set` or the console. Egress and well-known URIs live in
+`server.json`.
 
 Use `holon dev` for development and `holon deploy` for persistent deployment.
-Prefer named apps when updating part of an installation: an unqualified deploy
-replaces the deployment's app set. Before deploying, resolve the target origin
-and app set from the user's request and project. Check the relevant types and
-verify the changed app through its browser or MCP interface.
+Prefer named apps when updating part of an installation; apps a deploy doesn't
+name keep running. Before deploying, resolve the target origin and app set
+from the user's request and project. Check the relevant types and verify the
+changed app through its browser or MCP interface.
