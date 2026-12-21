@@ -21,10 +21,13 @@ resources when needed; do not invent behavior if the docs are unavailable.
 - Build an app or MCP App: [Build an app](https://holonlabs.ai/docs/#build-an-app).
 - Compose apps with an agent: [Build an agent](https://holonlabs.ai/docs/#build-an-agent).
 - Generate typed app clients: [Types](https://holonlabs.ai/docs/#types).
+- Bind provisioned resources (such as databases) or write a binding provider: [Bindings](https://holonlabs.ai/docs/#bindings).
+- Run migrations or deploy/delete tasks: [Lifecycle hooks](https://holonlabs.ai/docs/#lifecycle-hooks).
 - Configure sign-in and verified identity: [Identity](https://holonlabs.ai/docs/#configure-identity).
 - Set app and tool access rules: [Authorization](https://holonlabs.ai/docs/#configure-authorization).
 - Configure outbound connections: [Outbound access](https://holonlabs.ai/docs/#limit-outbound-access).
 - Connect external MCP servers: [External apps](https://holonlabs.ai/docs/#add-external-apps).
+- Preview pull requests or deploy from GitHub Actions: [Previews](https://holonlabs.ai/docs/#preview-pull-requests).
 - Operate a self-hosted production installation: [Kubernetes](https://holonlabs.ai/docs/#deploy-on-kubernetes).
 - Develop, deploy, inspect apps, or manage configuration: [CLI](https://holonlabs.ai/docs/#cli-reference).
 - Edit project/server manifests or installation values: [Project](https://holonlabs.ai/docs/#config/project), [server](https://holonlabs.ai/docs/#config/server), [Helm](https://holonlabs.ai/docs/#config/helm).
@@ -43,10 +46,17 @@ ambiguous before changing a deployment.
 
 ## Work in the project
 
-Follow the project's language and existing MCP SDK conventions. Declare app
-dependencies in server metadata and use generated typed clients for app calls.
-Use verified request identity for authorization. Access rules and registry
-listings are set on the installation with `holon access set`,
+Follow the project's language and existing MCP SDK conventions. Declare peer MCP
+dependencies under `sh.holon.requires` in `server.json` and use generated typed
+clients for app calls. Use `sh.holon.bindings` (such as `["postgres"]`) for
+provisioned per-app, per-session environment variables and egress; mark
+controller-only binding providers with `sh.holon.binding: true` and expose
+`bind(app, session)` and `unbind(app, session)` tools. Put flat lifecycle hooks
+in `hooks/{pre,post}-{deploy,delete}` as `.py`, `.ts`, or `.js` files defining
+or exporting `run()`, or as executable scripts (`hooks/pre-deploy` runs before
+production rollouts and `holon dev` reloads with bound credentials such as
+`DATABASE_URL`). Use verified request identity for authorization. Access rules
+and registry listings are set on the installation with `holon access set`,
 `holon registries set` or the console. Egress and well-known URIs live in
 `server.json`.
 
