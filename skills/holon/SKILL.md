@@ -49,15 +49,16 @@ non-destructive write, and destructive write; reads cannot call writes, and
 non-destructive writes cannot call destructive writes.
 
 Binding providers set `sh.holon.binding: true` and expose zero-argument `bind`
-and `unbind` tools. Check `DATABASE_URL` on first use and keep all of an app's
-pools within its limit, 30 connections by default. Keep migrations additive,
-compatible with the serving version, and within 300 seconds. Put hooks in
-`hooks/{pre,post}-{deploy,delete}` as `.py`, `.ts`, or `.js` files with `run()`,
-or executable scripts such as `exec .holon/server migrate` in Go.
-`hooks/pre-deploy` runs before deploys and `holon dev` reloads with bound
-credentials. Authorize with verified request identity. Set access rules and
-registries with `holon access set`, `holon registries set`, or the console;
-declare egress and well-known URIs in `server.json`.
+and `unbind` tools. Open database pools on first use after checking
+`DATABASE_URL`. Keep all of an app's pools within its limit, 30 connections by
+default. Keep migrations additive, compatible with the serving version, and
+within 300 seconds. Put hooks in `hooks/{pre,post}-{deploy,delete}` as `.py`,
+`.ts`, or `.js` files with `run()`, or executable scripts such as
+`exec .holon/server migrate` in Go. `hooks/pre-deploy` runs before deploys and
+`holon dev` reloads with bound credentials. Authorize with verified request
+identity. Set access rules and registries with `holon access set`,
+`holon registries set`, or the console; declare egress and well-known URIs in
+`server.json`.
 
 Use `holon dev` for development and `holon deploy` for production. Development
 sessions inherit running production apps except those with `reach: person`,
