@@ -49,9 +49,9 @@ ambiguous before changing a deployment.
 Follow the project's language and existing MCP SDK conventions. Declare peer MCP
 dependencies under `sh.holon.requires` in `server.json` and use generated typed
 clients for app calls. Use `sh.holon.bindings` (such as `["postgres"]`) for
-provisioned per-app, per-session environment variables and egress; mark
-controller-only binding providers with `sh.holon.binding: true` and expose
-`bind(app, session)` and `unbind(app, session)` tools. Put flat lifecycle hooks
+provisioned per-app, per-session environment variables and egress, and read them
+from the generated code, such as `postgres.DATABASE_URL`. Any app can provide
+them with `bind` and `unbind` tools that take no input. Put flat lifecycle hooks
 in `hooks/{pre,post}-{deploy,delete}` as `.py`, `.ts`, or `.js` files defining
 or exporting `run()`, or as executable scripts (`hooks/pre-deploy` runs before
 production rollouts and `holon dev` reloads with bound credentials such as
