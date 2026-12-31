@@ -20,6 +20,7 @@ resources when needed; do not invent behavior if the docs are unavailable.
 - Install the CLI or select Cloud/local Holon: [Installation](https://holonlabs.ai/docs/#installation).
 - Build an app or MCP App: [Build an app](https://holonlabs.ai/docs/#build-an-app).
 - Compose apps with an agent: [Build an agent](https://holonlabs.ai/docs/#build-an-agent).
+- Declare an app's settings, egress and dependencies: [Declarations](https://holonlabs.ai/docs/#declarations).
 - Generate typed app clients: [Types](https://holonlabs.ai/docs/#types).
 - Bind provisioned resources (such as databases) or write a binding provider: [Bindings](https://holonlabs.ai/docs/#bindings).
 - Run migrations or deploy/delete tasks: [Lifecycle hooks](https://holonlabs.ai/docs/#lifecycle-hooks).
@@ -30,11 +31,12 @@ resources when needed; do not invent behavior if the docs are unavailable.
 - Preview pull requests or deploy from GitHub Actions: [Previews](https://holonlabs.ai/docs/#preview-pull-requests).
 - Operate a self-hosted production installation: [Kubernetes](https://holonlabs.ai/docs/#deploy-on-kubernetes).
 - Develop, deploy, inspect apps, or manage configuration: [CLI](https://holonlabs.ai/docs/#cli-reference).
-- Edit project/server manifests or installation values: [Project](https://holonlabs.ai/docs/#config/project), [server](https://holonlabs.ai/docs/#config/server), [Helm](https://holonlabs.ai/docs/#config/helm).
+- Edit the project manifest, an image app's descriptor, or installation values: [Project](https://holonlabs.ai/docs/#config/project), [descriptor](https://holonlabs.ai/docs/#config/server), [Helm](https://holonlabs.ai/docs/#config/helm).
 
 ## Resolve the target
 
-Inspect `holon.yaml`/`holon.yml`, app dependencies, and the user's selected origin.
+Inspect `holon.yaml`/`holon.yml`, what each app declares in its constructor, and the
+user's selected origin.
 Use `holon --version` and command `--help` to check the installed CLI before
 following examples; the website may document a newer version.
 
@@ -46,9 +48,13 @@ ambiguous before changing a deployment.
 
 ## Work in the project
 
-Follow the project's language and existing MCP SDK conventions. Declare peer MCP
-dependencies under `sh.holon.requires` in `server.json` and use generated typed
-clients for app calls. Use `sh.holon.bindings` (such as `["postgres"]`) for
+Follow the project's language and existing MCP SDK conventions. An app's entry file
+is `app.py`, `app.ts`, `app.js`, or `app.go` (or the same with `server`), and its
+constructor declares everything Holon reads: name, version, description, `settings`
+(environment variables), `egress`, `requires`, `bindings`, and well-known URIs. Holon
+starts the app without its settings to read them, so connect to other services when a
+function runs, not on import. Declare peer MCP dependencies in `requires` and use generated
+typed clients for app calls. Use `bindings` (such as `["postgres"]`) for
 provisioned per-app, per-session environment variables and egress, and read them
 from the generated code, such as `postgres.DATABASE_URL`. Any app can provide
 them with `bind` and `unbind` tools that take no input. Put flat lifecycle hooks
@@ -57,8 +63,7 @@ or exporting `run()`, or as executable scripts (`hooks/pre-deploy` runs before
 production rollouts and `holon dev` reloads with bound credentials such as
 `DATABASE_URL`). Use verified request identity for authorization. Access rules
 and registry listings are set on the installation with `holon access set`,
-`holon registries set` or the console. Egress and well-known URIs live in
-`server.json`.
+`holon registries set` or the console.
 
 Use `holon dev` for development and `holon deploy` for persistent deployment.
 Prefer named apps when updating part of an installation; apps a deploy doesn't
