@@ -36,8 +36,9 @@ resources when needed; do not invent behavior if the docs are unavailable.
 ## Resolve the target
 
 Inspect `holon.yaml`/`holon.yml`, the user's selected origin, and what each app
-declares: in its constructor if its source is local, its `descriptor` file if it is an
-image, or its MCP Registry entry. An HTTPS MCP endpoint has no declaration.
+declares: in its constructor (or, with another MCP SDK, its `sh.holon/app` capability
+extension) if its source is local, its `descriptor` file if it is an image, or its MCP
+Registry entry. An HTTPS MCP endpoint has no declaration.
 Use `holon --version` and command `--help` to check the installed CLI before
 following examples; the website may document a newer version.
 
