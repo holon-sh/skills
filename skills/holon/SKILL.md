@@ -31,14 +31,14 @@ resources when needed; do not invent behavior if the docs are unavailable.
 - Preview pull requests or deploy from GitHub Actions: [Previews](https://holonlabs.ai/docs/#preview-pull-requests).
 - Operate a self-hosted production installation: [Kubernetes](https://holonlabs.ai/docs/#deploy-on-kubernetes).
 - Develop, deploy, inspect apps, or manage configuration: [CLI](https://holonlabs.ai/docs/#cli-reference).
-- Edit the project manifest, an image app's descriptor, or installation values: [Project](https://holonlabs.ai/docs/#config/project), [descriptor](https://holonlabs.ai/docs/#config/server), [Helm](https://holonlabs.ai/docs/#config/helm).
+- Edit project/server manifests or installation values: [Project](https://holonlabs.ai/docs/#config/project), [server](https://holonlabs.ai/docs/#config/server), [Helm](https://holonlabs.ai/docs/#config/helm).
 
 ## Resolve the target
 
 Inspect `holon.yaml`/`holon.yml`, the user's selected origin, and what each app
-declares: in its constructor (or, with another MCP SDK, its `sh.holon/app` capability
-extension) if its source is local, its `descriptor` file if it is an image, or its MCP
-Registry entry. An HTTPS MCP endpoint has no declaration.
+declares: in its constructor (or, with another MCP SDK, either its `server.json` or its
+`sh.holon/app` capability extension) if its source is local, its `descriptor` file if it
+is an image, or its MCP Registry entry. An HTTPS MCP endpoint has no declaration.
 Use `holon --version` and command `--help` to check the installed CLI before
 following examples; the website may document a newer version.
 
@@ -51,10 +51,10 @@ ambiguous before changing a deployment.
 ## Work in the project
 
 Follow the project's language and existing MCP SDK conventions. An app's entry file
-is `app.py`, `app.ts`, `app.js`, or `app.go` (or the same with `server`), and its
-constructor declares everything Holon reads: name, version, description, `settings`
-(environment variables), `egress`, `requires`, `bindings`, and well-known URIs. Holon
-starts the app without its settings to read them, so connect to other services when a
+is `app.py`, `app.ts`, `app.js`, or `app.go` (or the same with `server`), and the
+Holon SDK's constructor declares everything Holon reads: name, version, description,
+`settings` (environment variables), `egress`, `requires`, `bindings`, and well-known URIs.
+Holon starts the app without its settings to read them, so connect to other services when a
 function runs, not on import. Declare peer MCP dependencies in `requires` and use generated
 typed clients for app calls. Use `bindings` (such as `["postgres"]`) for
 provisioned per-app, per-session environment variables and egress, and read them
