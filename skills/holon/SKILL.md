@@ -45,10 +45,8 @@ ambiguous before changing a deployment.
 
 ## Connect the Console MCP
 
-Each installation serves its own control-plane MCP server at its address with
-`console.` before the host. When setting up Holon, or when a task needs the
-installation and this server is not connected, add it with the agent's own MCP
-configuration, named after the host's first label. For `https://acme.holon.tools`:
+When setting up Holon, or when a task needs an installation, connect its Console MCP
+server unless it is already connected. For `https://acme.holon.tools`:
 
 ```sh
 # Claude Code
@@ -59,9 +57,7 @@ codex mcp add acme-control --url https://console.acme.holon.tools/mcp
 ```
 
 Ask the user to complete sign-in when the agent requests it, and to start a new
-session if the agent loads new servers only then. The Docs MCP
-(`https://holonlabs.ai/mcp/docs`) only serves documentation; it cannot reach an
-installation.
+session if the agent loads new servers only then.
 
 ## Work in the project
 
