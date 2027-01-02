@@ -21,7 +21,7 @@ resources when needed; do not invent behavior if the docs are unavailable.
 - Connect AI agents and your installation's control MCP server: [Agents](https://holonlabs.ai/holon/docs/agents).
 - Configure projects, what an app declares, pages, external apps, bindings (such as Postgres), lifecycle hooks, and registries: [Apps](https://holonlabs.ai/holon/docs/apps).
 - Declare functions, errors, confirmations, files, live updates, tasks, and tests: [Functions](https://holonlabs.ai/holon/docs/functions).
-- Look up an SDK's functions, types, and options: [Python](https://holonlabs.ai/holon/docs/reference/python), [TypeScript](https://holonlabs.ai/holon/docs/reference/typescript), [Go](https://pkg.go.dev/github.com/holon-sh/sdk-go), or [ui](https://holonlabs.ai/holon/docs/reference/holon-ui).
+- Look up an SDK's functions, types, and options: [Python](https://holonlabs.ai/holon/docs/reference/python), [TypeScript](https://holonlabs.ai/holon/docs/reference/typescript), [Go](https://pkg.go.dev/github.com/holon-sh/sdk-go), or [ui](https://holonlabs.ai/holon/docs/reference/ui).
 - Call other apps and MCP servers with typed or dynamic clients: [Types](https://holonlabs.ai/holon/docs/types).
 - Manage dev sessions, production deploys, config, secrets, memory, and PR previews: [Sessions and deploys](https://holonlabs.ai/holon/docs/sessions-and-deploys).
 - Configure verified identity, delegation, access rules, tokens, service accounts, and egress: [Security](https://holonlabs.ai/holon/docs/security).
