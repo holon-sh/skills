@@ -1,7 +1,7 @@
 {
   "name": "holon",
   "version": "0.0.1-dev.1",
-  "description": "Build, run, deploy, and troubleshoot Holon apps on Cloud or self-hosted installations.",
+  "description": "Build, run, deploy, and troubleshoot Holon apps on Holon Cloud.",
   "author": {
     "name": "Holon"
   },
